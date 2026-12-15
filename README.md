@@ -1,2 +1,3 @@
-# active-directory-lab
-Laboratorio de soporte IT con Windows Server y PowerShell. Active Directory, GPO, DNS, DHCP, permisos SMB/NTFS y simulador de incidencias en español.
+# Laboratorio de Active Directory
+
+Entorno de soporte con dos máquinas virtuales aisladas. Los scripts de PowerShell crean un bosque de prueba, una directiva de usuario, DNS, DHCP y dos recursos compartidos. Las pruebas sin conexión validan el modelo. Comprobar el despliegue requiere Windows Server y un cliente Windows.

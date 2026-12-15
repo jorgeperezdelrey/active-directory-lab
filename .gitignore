@@ -1,0 +1,15 @@
+/evidence/*
+!/evidence/.gitkeep
+*.log
+*.evtx
+*.clixml
+*.pfx
+*.pem
+*.key
+*.vhd*
+*.vmdk
+*.iso
+.env*
+*.local.*
+.DS_Store
+Thumbs.db

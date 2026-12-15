@@ -1,0 +1,23 @@
+{
+  "domain": "oficina.test",
+  "netbios": "OFICINA",
+  "server": "DC01",
+  "client": "PC01",
+  "ip": "192.168.56.10",
+  "scope": "192.168.56.0",
+  "start": "192.168.56.100",
+  "end": "192.168.56.149",
+  "reverse": "56.168.192.in-addr.arpa",
+  "rootOU": "Laboratorio",
+  "gpo": "LAB - Protector de pantalla",
+  "seconds": 600,
+  "people": [
+    {"login":"ana.rios",   "first":"Ana",   "last":"Rios",   "team":"Ventas"},
+    {"login":"leo.mora",   "first":"Leo",   "last":"Mora",   "team":"Soporte"},
+    {"login":"ines.vera",  "first":"Ines",  "last":"Vera",   "team":"Direccion"}
+  ],
+  "shares": [
+    {"name":"Pedidos", "modify":["Ventas"], "read":["Direccion"]},
+    {"name":"Manuales", "modify":["Soporte"], "read":["Ventas","Direccion"]}
+  ]
+}
