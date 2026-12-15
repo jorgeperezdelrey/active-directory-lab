@@ -4,17 +4,19 @@
 
 **¿Por qué Ana puede leer los pedidos, pero no guardar uno nuevo?** En este laboratorio se sigue una incidencia desde el puesto de trabajo hasta los permisos del servidor. Se puede practicar el diagnóstico en el navegador o montar el dominio de prueba con PowerShell.
 
+**[Probar el simulador en español](https://jorgeperezdelrey.github.io/active-directory/)** · **[Try the simulator in English](https://jorgeperezdelrey.github.io/active-directory/en.html)**
+
 [Guía de instalación](docs/instalacion.md) · [Simulador sin conexión](demo/index.html) · [Casos y soluciones](docs/incidencias.md) · [Pruebas y evidencias](docs/validacion.md)
 
 ![DC01 sirve Active Directory, GPO, DNS, DHCP y archivos a PC01 a través de una red virtual privada](docs/topologia.svg)
 
 ## Probarlo en dos minutos
 
-Descarga el repositorio con **Code → Download ZIP**, extrae los archivos y abre [demo/index.html](demo/index.html) en un navegador. También puedes abrir el archivo en GitHub y elegir **Download raw file**. No requiere instalar software ni introducir credenciales.
+Abre el [simulador en el navegador](https://jorgeperezdelrey.github.io/active-directory/) y elige una incidencia. Si prefieres usarlo sin conexión, descarga el repositorio con **Code → Download ZIP**, extrae los archivos y abre [demo/index.html](demo/index.html) en un navegador. También puedes abrir el archivo en GitHub y elegir **Download raw file**. No requiere instalar software ni introducir credenciales.
 
 Hay cinco incidencias con pistas y decisiones de diagnóstico. Cada resolución explica la causa y propone una comprobación final. Los datos del simulador son ficticios.
 
-[![Vista de la mesa de soporte con el caso DNS y tres posibles decisiones](docs/simulador.png)](demo/index.html)
+[![Vista de la mesa de soporte con el caso DNS y tres posibles decisiones](docs/simulador.png)](https://jorgeperezdelrey.github.io/active-directory/)
 
 ## Montar el dominio
 
