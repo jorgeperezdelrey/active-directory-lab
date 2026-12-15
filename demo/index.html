@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mesa de soporte · oficina.test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#142c40;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #3475ce;outline-offset:3px}
+header{background:#102b41;color:#fff}.row,main,footer{max-width:1180px;margin:auto;padding-inline:32px}.row{height:74px;display:flex;align-items:center;gap:12px}.brand{font-size:19px;letter-spacing:-.4px}.brand span{color:#82e2c2}.right{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#c3e5e8}.right:before{content:'';width:8px;height:8px;background:#73e0b7;border-radius:50%}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,36px);letter-spacing:-1.3px;line-height:1.15}h2{font-size:clamp(22px,3vw,26px);line-height:1.23;letter-spacing:-.7px}.intro{display:flex;align-items:center;justify-content:space-between;margin:33px 0 25px;gap:16px}.intro p{font-size:15px;color:#516475;margin-top:8px}
+.progress{width:186px;font-size:13px;font-weight:650}.progress div{display:flex;gap:5px;margin-top:8px}.progress span{height:7px;background:#d8e1e9;flex:1;border-radius:2px}.progress .done{background:#017a62}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start;gap:24px}nav,article{background:white;border:1px solid #dce3eb;border-radius:15px;box-shadow:0 4px 8px #18344d05}nav{overflow:hidden}.navHead,.small{font-size:12px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase}.navHead{padding:18px 20px;color:#577085}
+.ticket{background:none;text-align:left;width:100%;display:block;padding:17px 19px;border:0;border-top:1px solid #e6ecf1;position:relative}.ticket .line{display:flex;justify-content:space-between;align-items:center;gap:9px;font-size:12.5px;color:#526b80}.num{font-family:Consolas,monospace;font-weight:bold}.ticket strong{display:block;font-size:15px;margin-top:6px;line-height:1.34}.ticket:hover{background:#f6fafb}.ticket[aria-current=true]{background:#e5f6ef;box-shadow:inset 4px 0 #08765e;color:#075c4b}.ticket[aria-current=true] .line,.ok{color:#076c56}.ticket:focus-visible{outline-offset:-4px}
+article{padding:26px 30px}.meta{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:#08765e}.meta code{font:600 13px Consolas,monospace;color:#315871;border:1px solid #d0dfe8;background:#f6f9fb;padding:4px 8px;border-radius:5px}.desc{margin:9px 0 20px;max-width:72ch;font-size:15.5px;color:#40586b}.console{background:#10293e;color:#e0eaf6;border-radius:10px;padding:17px 19px}.console b{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#b1c8da;display:block;margin-bottom:10px}.console pre{margin:0;font:14px/1.58 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cmd{color:#78ebc2}.question{font-size:16px;margin:22px 0 12px}.answer{padding:11px 15px;display:flex;align-items:center;gap:13px;text-align:left;background:white;width:100%;border:1px solid #cfdbe4;border-radius:9px;margin-top:9px;font-size:14.5px;line-height:1.4}.answer:not(:disabled):hover{background:#f1faf7;border-color:#1b9679}.answer b{flex:none;background:#edf2f6;border-radius:6px;width:27px;height:27px;text-align:center;line-height:27px;color:#3a5970}.answer:disabled{cursor:default}.answer.hit{background:#e7f8ef;border-color:#219671}.answer.miss{background:#fff5e8;border-color:#ce892d}.answer.hit b{background:#08765e;color:white}
+#feedback:not(:empty){border-radius:8px;padding:16px;margin-top:16px;background:#eff8f5;font-size:15px}#feedback p{margin-top:5px}#feedback.warn:not(:empty){background:#fff5e8}.next{background:#086751;color:white;border:0;padding:9px 15px;border-radius:7px;margin-top:13px;font-weight:650}.next:hover{background:#064a3b}footer{display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:13px;color:#526779;margin:24px auto}#reset{font-weight:600;text-decoration:underline;text-underline-offset:3px;border:0;background:none;white-space:nowrap;padding:8px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:15px}.row,main,footer{padding-inline:18px}.intro{margin:22px 0 16px;flex-wrap:wrap}.intro p{font-size:14px}.progress{width:100%}nav{display:flex;border-radius:9px}.ticket{border:0;padding:13px 4px;display:flex;justify-content:center}.ticket strong,.navHead,.ticket .line span:last-child{display:none}.ticket[aria-current=true]{box-shadow:inset 0 -3px #08765e}.ticket.solved .num:before{content:'✓ ';color:#08765e}.row{height:60px}.right{font-size:11px}.brand{font-size:16px}article{padding:18px}.console{padding:14px}.console pre{font-size:12.5px}.answer{padding:10px;gap:9px}.row svg{width:28px}footer{flex-wrap:wrap}}
+@media(max-width:440px){.right{font-size:0;gap:0}.ticket .num{font-size:11px}.row{gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="row">
+<svg aria-hidden="true" width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#7ee5c1" stroke-width="2.4" stroke-linejoin="round"><rect x="14" y="3" width="12" height="10" rx="2"/><path d="M20 13v7M8 26v-6h24v6"/><rect x="2" y="26" width="12" height="10" rx="2"/><rect x="26" y="26" width="12" height="10" rx="2"/></svg>
+<strong class="brand">oficina<span>.test</span></strong>
+<div class="right">Simulación local · Active Directory</div>
+</div></header>
+<main>
+<div class="intro">
+<div><h1>Mesa de soporte</h1><p>Lee las evidencias del ticket y elige qué harías primero.</p></div>
+<div class="progress"><p id="count" aria-live="polite"></p><div id="bar" aria-hidden="true"></div></div>
+</div>
+<div class="layout">
+<nav aria-label="Incidencias"><div class="navHead">Cola de incidencias</div><div style="display:contents" id="tickets"></div></nav>
+<article aria-labelledby="subject">
+<div class="meta"><span class="small" id="category"></span><code id="host"></code></div>
+<h2 id="subject" tabindex="-1"></h2>
+<p class="desc" id="desc"></p>
+<div class="console"><b>Evidencias simuladas</b><pre id="trace"></pre></div>
+<h3 class="question">¿Cuál sería tu siguiente paso?</h3>
+<div id="choices"></div>
+<div role="status" id="feedback" tabindex="-1"></div>
+</article>
+</div>
+</main>
+<footer><span>Datos ficticios. El ejercicio no ejecuta comandos ni se conecta a la red.</span><button type="button" id="reset">Reiniciar práctica</button></footer>
+<script id="data" type="application/json">
+[
+  {
+    "area":"DNS","host":"PC01","title":"No se encuentra el dominio",
+    "detail":"Al unir PC01 a oficina.test, Windows no localiza el controlador. El equipo llega a la dirección IP del servidor.",
+    "trace":["PS> ipconfig /all","IPv4: 192.168.56.113    DNS: 192.168.56.99","PS> Resolve-DnsName DC01.oficina.test -Server 192.168.56.10","DC01.oficina.test    A    192.168.56.10"],
+    "choices":["Reinstalar el rol DNS en el servidor.","Revisar el DNS de la tarjeta y la opción 006 de DHCP.","Volver a crear la cuenta de equipo de PC01."],
+    "right":1,"why":"El cliente consulta .99, pero el DNS de DC01 responde en .10. Revisa si la interfaz tiene un valor manual y corrige el origen de la configuración.",
+    "verify":"Tras renovar la concesión, consulta _ldap._tcp.dc._msdcs.oficina.test como SRV sin indicar servidor. Debe devolver DC01."
+  },
+  {
+    "area":"DHCP","host":"PC01","title":"El cliente se queda sin IP",
+    "detail":"Después de arrancar la máquina virtual, el equipo obtiene una dirección automática que no pertenece a la subred del laboratorio.",
+    "trace":["PS> ipconfig","IPv4: 169.254.27.34","PS> Get-DhcpServerv4Scope    # DC01","192.168.56.0    OficinaLab    InActive"],
+    "choices":["Confirmar el aislamiento y activar el ámbito de OficinaLab.","Modificar la zona inversa de DNS.","Reiniciar el servicio de archivos de DC01."],
+    "right":0,"why":"El ámbito está inactivo. Sin una oferta DHCP, el cliente se ha asignado una dirección local de enlace. Revisa antes que ambas máquinas usen el mismo conmutador privado.",
+    "verify":"Renueva la concesión. Comprueba la IP entre .100 y .149, el servidor DNS .10 y la concesión de PC01 en DC01."
+  },
+  {
+    "area":"Permisos","host":"ana.rios","title":"Pedidos solo permite leer",
+    "detail":"Ana pertenece a Ventas. Puede consultar Pedidos, pero no puede grabar un pedido nuevo. Su sesión ya incluye el grupo de modificación.",
+    "trace":["PS> Get-SmbShareAccess -Name Pedidos","DL_Pedidos_Modify    Allow    Read","PS> icacls C:\\OficinaLab\\Pedidos","OFICINA\\DL_Pedidos_Modify:(OI)(CI)(M)"],
+    "choices":["Cambiar la directiva del protector de pantalla.","Volver a agregar a Ana al grupo global de Ventas.","Ajustar el permiso SMB del grupo de modificación a Change."],
+    "right":2,"why":"NTFS admite modificar, pero el recurso SMB limita el acceso a lectura. Los permisos efectivos en red deben satisfacer ambas capas.",
+    "verify":"Desde PC01, ejecuta Test-Client.ps1 como Ana y después como Inés. Solo Ana debe poder escribir en Pedidos."
+  },
+  {
+    "area":"GPO","host":"ines.vera","title":"La directiva no se aplica",
+    "detail":"A Inés no le llega la configuración del protector de pantalla. Ana la recibe con normalidad en el mismo ordenador.",
+    "trace":["PS> Get-ADUser ines.vera | Select-Object DistinguishedName","CN=ines.vera,CN=Users,DC=oficina,DC=test","Vínculo: OU=Usuarios,OU=Laboratorio,DC=oficina,DC=test"],
+    "choices":["Renovar la dirección IP de PC01.","Revisar el destino de la cuenta y moverla a la OU Usuarios del laboratorio.","Volver a unir PC01 al dominio."],
+    "right":1,"why":"El contenedor predeterminado Users queda fuera de la OU donde está vinculada la GPO de usuario. Comprueba que la asignación de Inés está autorizada antes de corregirla.",
+    "verify":"Inicia otra sesión como Inés. Revisa gpresult /r y comprueba el valor ScreenSaveTimeOut de 600 segundos."
+  },
+  {
+    "area":"Grupos","host":"leo.mora","title":"Manuales sigue sin acceso",
+    "detail":"Leo acaba de incorporarse al grupo de Soporte. El servidor ya refleja el cambio. La sesión de Leo estaba abierta antes de la asignación.",
+    "trace":["DC01> Get-ADGroupMember GG_Soporte","leo.mora","PC01> whoami /groups | findstr GG_Soporte","(sin resultados)"],
+    "choices":["Cerrar la sesión de Leo, volver a entrar y verificar sus grupos.","Crear otro recurso compartido para Leo.","Cambiar la dirección IP del servidor."],
+    "right":0,"why":"La sesión conserva el token generado antes de la nueva pertenencia. Un inicio de sesión nuevo permite comprobar la asignación sin ampliar permisos.",
+    "verify":"Comprueba GG_Soporte en whoami /groups y ejecuta Test-Client.ps1. Leo debe modificar Manuales y seguir sin acceso a Pedidos."
+  }
+]
+</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const cases=JSON.parse(byId('data').textContent);
+const solved=new Set();
+let current=0;
+function element(type,text,cls=''){
+  const node=document.createElement(type);
+  node.textContent=text;
+  node.className=cls;
+  return node;
+}
+function drawList(){
+  const list=byId('tickets'), bar=byId('bar');
+  list.replaceChildren(); bar.replaceChildren();
+  byId('count').textContent=solved.size+' de '+cases.length+' resueltas';
+  cases.forEach((item,i)=>{
+    const done=solved.has(i), id='INC-0'+(i+1);
+    const button=element('button','','ticket'+(done?' solved':''));
+    button.setAttribute('aria-current',String(i===current));
+    button.setAttribute('aria-label',id+' '+item.title+(done?', resuelta':''));
+    const line=element('span','','line');
+    line.append(element('span',id,'num'),element('span',done?'✓ Resuelta':item.area,done?'ok':''));
+    button.append(line,element('strong',item.title));
+    button.onclick=()=>load(i,true);
+    list.append(button);bar.append(element('span','',done?'done':''));
+  });
+}
+function load(index,focus){
+  current=index;
+  drawList();
+  const item=cases[index];
+  byId('category').textContent='INC-0'+(index+1)+' / '+item.area;
+  byId('subject').textContent=item.title;
+  byId('host').textContent=item.host;
+  byId('desc').textContent=item.detail;
+  byId('trace').replaceChildren(...item.trace.map((s,i)=>element('span',(i?'\n':'')+s,s.includes('>')?'cmd':'')));
+  byId('feedback').replaceChildren();
+  byId('choices').replaceChildren();
+  item.choices.forEach((text,i)=>{
+    const button=element('button','','answer');
+    button.append(element('b','ABC'[i]),element('span',text));
+    button.onclick=()=>answer(i,true);
+    byId('choices').append(button);
+  });
+  if(solved.has(index)) answer(item.right,false);
+  if(focus) byId('subject').focus();
+}
+function answer(index,focus){
+  const item=cases[current],ok=index===item.right,feedback=byId('feedback');
+  const buttons=Array.from(byId('choices').children);
+  buttons[index].classList.add(ok?'hit':'miss');
+  buttons[index].disabled=true;
+  feedback.className=ok?'':'warn';
+  feedback.replaceChildren();
+  if(!ok){
+    feedback.append(element('strong','Revisa las evidencias y prueba otra opción.'),element('p',item.why));
+    if(focus) buttons.find(b=>!b.disabled).focus();
+    return;
+  }
+  solved.add(current);drawList();
+  buttons.forEach(b=>b.disabled=true);
+  const next=cases.findIndex((_,i)=>!solved.has(i));
+  feedback.append(element('strong',next<0?'Práctica completada. Has resuelto los cinco casos.':'Diagnóstico correcto.'),element('p',item.why),element('p','Verificación · '+item.verify));
+  if(next>=0){
+    const button=element('button','Siguiente incidencia →','next');
+    button.onclick=()=>load(next,true);
+    feedback.append(button);
+  }
+  if(focus) feedback.focus();
+}
+byId('reset').onclick=()=>{solved.clear();load(0,true)};
+load(0,false);
+</script>
+</body>
+</html>

@@ -19,3 +19,18 @@ jobs:
       - name: PowerShell 7
         shell: pwsh
         run: ./tests/Offline.ps1
+      - name: Casos de soporte
+        run: node --test tests/demo.test.js
+      - name: Probar la interfaz local en Edge
+        shell: pwsh
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node --test tests/browser.test.js
+      - name: Capturas de la simulación
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulador
+          path: evidence/demo-*.png
+          retention-days: 7
+          if-no-files-found: error
