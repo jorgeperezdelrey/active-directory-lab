@@ -7,7 +7,7 @@ Import-Module DnsServer
 if ($Lab.reverse -notin @(Get-DnsServerZone | ForEach-Object ZoneName)) {
     Add-DnsServerPrimaryZone -NetworkId '192.168.56.0/24' -ReplicationScope Domain -DynamicUpdate Secure
 }
-$ptr = @(Get-DnsServerResourceRecord -ZoneName $Lab.reverse -RRType PTR | Where-Object HostName -eq '10')
+$ptr = @(Get-DnsServerResourceRecord -ZoneName $Lab.reverse | Where-Object { $_.RecordType -eq 'PTR' -and $_.HostName -eq '10' })
 if (-not $ptr.Count) {
     Add-DnsServerResourceRecordPtr -ZoneName $Lab.reverse -Name '10' -PtrDomainName "$Fqdn."
 } else {

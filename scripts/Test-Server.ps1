@@ -40,7 +40,7 @@ $results = @(
         $gpo = Get-GPO -Name $Lab.gpo
         $links = @((Get-GPInheritance -Target $UserDN).GpoLinks | Where-Object { $_.GpoId -eq $gpo.Id -and $_.Enabled })
         Assert-Lab ($links.Count -eq 1 -and $gpo.GpoStatus -eq 'AllSettingsEnabled') 'Revisar el vinculo y el estado de la GPO.'
-        foreach ($setting in @{ScreenSaveActive='1'; ScreenSaveTimeOut=[string]$Lab.seconds}.GetEnumerator()) {
+        foreach ($setting in @{ScreenSaveActive='1'; ScreenSaveTimeOut=[string]$Lab.seconds; 'SCRNSAVE.EXE'='scrnsave.scr'}.GetEnumerator()) {
             $entry = Get-GPRegistryValue -Guid $gpo.Id -Key $PolicyKey -ValueName $setting.Key
             Assert-Lab ($entry.Value -eq $setting.Value) "Valor de GPO incorrecto: $($setting.Key)"
         }

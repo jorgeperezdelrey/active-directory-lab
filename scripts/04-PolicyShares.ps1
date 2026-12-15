@@ -6,7 +6,7 @@ Assert-LabServer -Isolated:$Isolated
 Import-Module GroupPolicy
 $gpo = Get-GPO -All | Where-Object DisplayName -eq $Lab.gpo
 if (-not $gpo) { $gpo = New-GPO -Name $Lab.gpo -Comment 'OficinaLab - solo usuarios de laboratorio' }
-foreach ($setting in @{ScreenSaveActive='1'; ScreenSaveTimeOut=[string]$Lab.seconds}.GetEnumerator()) {
+foreach ($setting in @{ScreenSaveActive='1'; ScreenSaveTimeOut=[string]$Lab.seconds; 'SCRNSAVE.EXE'='scrnsave.scr'}.GetEnumerator()) {
     Set-GPRegistryValue -Guid $gpo.Id -Key $PolicyKey -ValueName $setting.Key -Type String -Value $setting.Value | Out-Null
 }
 $link = (Get-GPInheritance -Target $UserDN).GpoLinks | Where-Object GpoId -eq $gpo.Id

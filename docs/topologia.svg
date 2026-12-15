@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="292" viewBox="0 0 1040 292" font-family="Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">Laboratorio aislado oficina.test</title>
+  <desc id="description">DC01 y PC01 están conectados a un conmutador virtual privado sin salida a Internet. DC01 ofrece Active Directory, DNS, DHCP, GPO y SMB.</desc>
+  <rect x="0" y="0" width="1040" height="292" rx="18" fill="#10293e"/>
+  <g fill="#eaf4fb">
+    <text x="34" y="43" font-weight="700" font-size="24">oficina<tspan fill="#7ee5c1">.test</tspan></text>
+    <text x="1005" y="42" text-anchor="end" font-size="17" fill="#cee0ed">Red privada   /   192.168.56.0/24</text>
+  </g>
+  <path d="M34 64H1006" stroke="#365268"/>
+  <g fill="#193951" stroke="#416077">
+    <rect x="34" y="89" width="313" height="170" rx="12"/>
+    <rect x="693" y="89" width="313" height="170" rx="12"/>
+  </g>
+  <g fill="none" stroke="#7ee5c1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M347 162H463M577 162H693"/>
+    <rect x="463" y="144" width="114" height="36" rx="6"/>
+    <path d="M479 159v6m12-6v6m12-6v6m12-6v6m12-6v6m12-6v6m12-6v6m12-6v6"/>
+    <rect x="58" y="111" width="42" height="15" rx="3"/>
+    <rect x="58" y="132" width="42" height="15" rx="3"/>
+    <path d="M67 118h1m0 21h-1"/>
+    <rect x="717" y="111" width="45" height="29" rx="4"/>
+    <path d="M739 140v7m-10 0h20"/>
+  </g>
+  <g fill="#7ee5c1"><circle cx="347" cy="162" r="5"/><circle cx="693" cy="162" r="5"/></g>
+  <g fill="white" font-size="25" font-weight="bold"><text x="117" y="138">DC01</text><text x="780" y="138">PC01</text></g>
+  <g fill="#d9e7f2" font-size="18">
+    <text x="58" y="180">Windows Server</text><text x="58" y="207" fill="#7ee5c1">192.168.56.10   ·   IP fija</text><text x="58" y="234">AD DS, DNS, DHCP, GPO, SMB</text>
+    <text x="717" y="180">Windows 11 Pro</text><text x="717" y="207" fill="#7ee5c1">DHCP   ·   .100 a .149</text><text x="717" y="234">Sesiones de usuario y pruebas</text>
+    <text x="520" y="120" text-anchor="middle" font-weight="bold">Conmutador virtual</text>
+    <text x="520" y="216" text-anchor="middle">Sin puerta de enlace</text>
+  </g>
+</svg>

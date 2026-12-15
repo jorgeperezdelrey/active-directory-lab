@@ -19,7 +19,7 @@ $results = @(
     }
     Invoke-LabCheck 'Directiva de usuario' {
         $settings = Get-ItemProperty -LiteralPath ($PolicyKey.Replace('HKCU\', 'HKCU:\'))
-        Assert-Lab ($settings.ScreenSaveActive -eq '1' -and $settings.ScreenSaveTimeOut -eq [string]$Lab.seconds) 'Ejecuta gpupdate /target:user /force y revisa gpresult /r.'
+        Assert-Lab ($settings.'SCRNSAVE.EXE' -eq 'scrnsave.scr' -and $settings.ScreenSaveActive -eq '1' -and $settings.ScreenSaveTimeOut -eq [string]$Lab.seconds) 'Ejecuta gpupdate /target:user /force y revisa gpresult /r.'
     }
     Invoke-LabCheck 'SMB de dominio disponible' {
         Assert-Lab ([IO.Directory]::Exists("\\$Fqdn\SYSVOL\$($Lab.domain)\Policies")) 'No se puede leer SYSVOL.'
